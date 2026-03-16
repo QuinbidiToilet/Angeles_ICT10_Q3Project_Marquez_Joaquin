@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Team Checker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2023.05.1/pyscript.css"/>
+    <script defer src="https://pyscript.net/releases/2023.05.1/pyscript.js"></script>
+    <style>
+        body { 
+            background: linear-gradient(to right, #f8d5e3, #e1d5f8, #d5f8e1); 
+            height: 100vh; 
+        }
+        .navbar-custom { background-color: #f8f9fa; border-bottom: 1px solid #ddd; }
+        .gradient-btn { 
+            background: linear-gradient(to right, #ff4e50, #4a90e2, #24fe41); 
+            border: none; 
+            color: white; 
+            font-weight: bold;
+            width: 100%;  
+        }
+        .card-custom { 
+            max-width: 600px; 
+            margin: 50px auto; 
+            border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">Intramurals SY 2025-2026</span> <div class="ms-auto">
+            <a class="btn btn-sm btn-light shadow-sm" href="index.html">Sign Up</a>
+            <a class="btn btn-sm btn-light shadow-sm" href="teamchecker.html">Team Checker</a>
+            <a class="btn btn-sm btn-light shadow-sm" href="players.html">Players</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card card-custom p-5 bg-white">
+        <h3 class="text-center mb-4">Seatwork 2 Third Quarter</h3> <div class="mb-3">
+            <label class="form-label">Are you done with the online registration?</label><br> <input type="radio" name="reg" id="reg_yes" value="Yes" checked> Yes <input type="radio" name="reg" id="reg_no" value="No" class="ms-3"> No </div>
+
+        <div class="mb-3">
+            <label class="form-label">Do you have the medical clearance from the clinic?</label><br> <input type="radio" name="med" id="med_yes" value="Yes" checked> Yes
+            <input type="radio" name="med" id="med_no" value="No" class="ms-3"> No </div>
+
+        <div class="mb-3">
+            <label class="form-label">What's your Grade & Section?</label> <select id="grade" class="form-select mb-2">
+                <option value="7">7</option> 
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+            </select>
+            <select id="section" class="form-select mb-4">
+                <option value="Ruby">Ruby</option> 
+                <option value="Emerald">Emerald</option>
+            </select>
+        </div>
+
+        <button id="check_btn" class="btn gradient-btn py-2 mb-3" py-click="assign_team()">Sign up</button> <div id="output_area" class="text-center mt-3">
+            <p id="result_msg" class="fw-bold"></p>
+            <div id="mascot_img_container"></div> 
+        </div>
+    </div>
+</div>
+
+<py-script>
+from js import document
+
+def assign_team():
+    """
+    Evaluates form inputs using conditional statements to assign a team.
+    Follows PEP 8 standards, fixes type comparisons, and optimizes repeated logic.
+    """
+    
+    # Retrieve data from HTML elements
+    is_registered = document.getElementById("reg_yes").checked
+    is_cleared = document.getElementById("med_yes").checked
+    student_grade = document.getElementById("grade").value # This returns a string
+    student_section = document.getElementById("section").value
+    
+    result_element = document.getElementById("result_msg")
+    
+    # Logic and Flow Control: Verify prerequisites first
+    if not is_registered or not is_cleared:
+        result_element.innerText = "Please complete registration and medical clearance."
+        return
+
+    # Use of Conditional Statements: Assign team based on grade and section
+    # Grouping 7 & 10 together since they have the same team logic
+    if student_grade == "7" or student_grade == "10":
+        if student_section == "Emerald":
+            result_element.innerText = "Welcome to Green Hornets!"
+        elif student_section == "Ruby":
+            result_element.innerText = "Welcome to Yellow Tigers!"
+        else:
+            result_element.innerText = "Please select a valid section."
+
+    # Grouping 8 & 9 together since they have the same team logic
+    elif student_grade == "8" or student_grade == "9":
+        if student_section == "Emerald":
+            result_element.innerText = "Welcome to Red Bulldogs!"
+        elif student_section == "Ruby":
+            result_element.innerText = "Welcome to Blue Bears!"
+        else:
+            result_element.innerText = "Please select a valid section."
+
+</py-script>
+</body>
+</html>
